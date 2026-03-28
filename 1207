@@ -1,0 +1,19 @@
+class Solution {
+    public boolean uniqueOccurrences(int[] arr) {
+        HashMap<Integer,Integer> hm=new HashMap<>();
+        for(int key:arr){
+            hm.put(key,hm.getOrDefault(key,0)+1);
+        }
+        HashSet<Integer> hs=new HashSet<>();
+        for(Map.Entry<Integer,Integer> pair:hm.entrySet()){
+            int freq=pair.getValue();
+            if(hs.contains(freq)){
+                return false;
+            }
+            else{
+                hs.add(freq);
+            }
+        }
+        return true;
+    }
+}
